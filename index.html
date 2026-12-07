@@ -128,7 +128,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 50px rgba(140,47,69,.16),0 3px 8px rgba(140,47,69,.08);
   text-align:center;
 }
-.card{position:relative}
+.card{position:relative;padding-top:42px}
+.close-btn{
+  position:absolute;top:12px;right:14px;width:30px;height:30px;
+  display:grid;place-items:center;border-radius:50%;
+  color:var(--wine-soft);font-family:var(--ui);font-size:23px;line-height:1;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.close-btn:hover{background:rgba(140,47,69,.09);color:var(--wine);transform:rotate(90deg)}
+.close-btn:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .card-heart{position:absolute;left:18px;top:16px;width:18px;height:18px;fill:var(--wine)}
 .eyebrow{font-family:var(--ui);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--wine-soft);margin:0}
 .to{margin:10px 0 0;font-size:1.65rem;font-style:italic;font-weight:600;line-height:1.2}
@@ -190,6 +198,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <!-- letter card -->
   <div class="card-wrap" id="cardWrap">
     <article class="card" aria-label="Letter">
+      <button class="close-btn" id="closeLetter" type="button" aria-label="Close letter and return to envelope">&times;</button>
       <svg class="card-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.4C1.2 8.2 3 5 6.2 5c2 0 3.5 1.1 5.8 3.4C14.3 6.1 15.8 5 17.8 5 21 5 22.8 8.2 21.4 11.6 19.5 16.4 12 21 12 21z"/></svg>
       <h1 class="to" data-to></h1>
       <div class="divider" aria-hidden="true"><span></span></div>
@@ -198,7 +207,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="divider" aria-hidden="true"><span></span></div>
       <p class="signoff"><strong data-from></strong></p>
     </article>
-    <button class="link-btn" id="fold">Fold it back up</button>
   </div>
 
 </main>
@@ -240,7 +248,7 @@ $("#envelope").addEventListener("click", () => {
     requestAnimationFrame(() => requestAnimationFrame(() => { cardWrap.classList.add("is-shown"); busy = false; }));
   }, 2000);
 });
-$("#fold").addEventListener("click", () => {
+$("#closeLetter").addEventListener("click", () => {
   if (busy) return;
   busy = true;
   cardWrap.classList.remove("is-shown");
